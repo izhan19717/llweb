@@ -1,0 +1,228 @@
+/**
+ * Design System Demo
+ * Showcases all UI primitives and design tokens
+ * This file can be used for testing and documentation
+ */
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Button } from './ui';
+import { fadeIn, slideUp, staggerContainer } from '../utils/animations';
+
+export const DesignSystemDemo: React.FC = () => {
+  return (
+    <div className="min-h-screen bg-neutral-50">
+      {/* Typography Demo */}
+      <Section background="white" padding="lg">
+        <motion.div variants={staggerContainer} initial="hidden" animate="visible">
+          <motion.h1 variants={fadeIn} className="text-6xl font-bold text-neutral-900 mb-4">
+            Design System
+          </motion.h1>
+          <motion.p variants={fadeIn} className="text-xl text-neutral-600 mb-8">
+            Lumara Labs UI Components and Design Tokens
+          </motion.p>
+        </motion.div>
+      </Section>
+
+      {/* Color Palette */}
+      <Section background="gray" padding="lg">
+        <h2 className="text-4xl font-bold text-neutral-900 mb-8">Color Palette</h2>
+        
+        <div className="space-y-8">
+          {/* Primary Colors */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Primary Green</h3>
+            <div className="grid grid-cols-5 md:grid-cols-10 gap-2">
+              {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((shade) => (
+                <div key={shade} className="text-center">
+                  <div
+                    className={`h-16 rounded-lg bg-primary-${shade} border border-neutral-200`}
+                  />
+                  <p className="text-xs mt-1">{shade}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Neutral Colors */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Neutral Gray</h3>
+            <div className="grid grid-cols-5 md:grid-cols-10 gap-2">
+              {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((shade) => (
+                <div key={shade} className="text-center">
+                  <div
+                    className={`h-16 rounded-lg bg-neutral-${shade} border border-neutral-200`}
+                  />
+                  <p className="text-xs mt-1">{shade}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Buttons */}
+      <Section background="white" padding="lg">
+        <h2 className="text-4xl font-bold text-neutral-900 mb-8">Buttons</h2>
+        
+        <div className="space-y-8">
+          {/* Variants */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Variants</h3>
+            <div className="flex flex-wrap gap-4">
+              <Button variant="primary">Primary Button</Button>
+              <Button variant="secondary">Secondary Button</Button>
+              <Button variant="outline">Outline Button</Button>
+              <Button variant="ghost">Ghost Button</Button>
+              <Button variant="primary" disabled>Disabled Button</Button>
+            </div>
+          </div>
+
+          {/* Sizes */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Sizes</h3>
+            <div className="flex flex-wrap items-center gap-4">
+              <Button size="sm">Small</Button>
+              <Button size="md">Medium</Button>
+              <Button size="lg">Large</Button>
+            </div>
+          </div>
+
+          {/* Full Width */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Full Width</h3>
+            <Button fullWidth>Full Width Button</Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* Cards */}
+      <Section background="gray" padding="lg">
+        <h2 className="text-4xl font-bold text-neutral-900 mb-8">Cards</h2>
+        
+        <div className="grid md:grid-cols-3 gap-6">
+          <Card>
+            <h3 className="text-xl font-semibold mb-2">Default Card</h3>
+            <p className="text-neutral-600">
+              This is a standard card with default padding and no hover effect.
+            </p>
+          </Card>
+
+          <Card hover>
+            <h3 className="text-xl font-semibold mb-2">Hover Card</h3>
+            <p className="text-neutral-600">
+              This card has a hover effect with shadow and lift animation.
+            </p>
+          </Card>
+
+          <Card padding="lg">
+            <h3 className="text-xl font-semibold mb-2">Large Padding</h3>
+            <p className="text-neutral-600">
+              This card uses larger padding for more breathing room.
+            </p>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Typography */}
+      <Section background="white" padding="lg">
+        <h2 className="text-4xl font-bold text-neutral-900 mb-8">Typography</h2>
+        
+        <div className="space-y-4">
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-6xl</p>
+            <h1 className="text-6xl font-bold">Heading 1</h1>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-5xl</p>
+            <h2 className="text-5xl font-bold">Heading 2</h2>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-4xl</p>
+            <h3 className="text-4xl font-bold">Heading 3</h3>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-3xl</p>
+            <h4 className="text-3xl font-semibold">Heading 4</h4>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-2xl</p>
+            <h5 className="text-2xl font-semibold">Heading 5</h5>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-xl</p>
+            <h6 className="text-xl font-semibold">Heading 6</h6>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-base</p>
+            <p className="text-base">
+              Body text: The quick brown fox jumps over the lazy dog. This is standard body text
+              using the Inter font family.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-neutral-500 mb-1">text-sm</p>
+            <p className="text-sm text-neutral-600">
+              Small text: Perfect for captions, labels, and secondary information.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* Animations */}
+      <Section background="gradient-light" padding="lg">
+        <h2 className="text-4xl font-bold text-neutral-900 mb-8">Animations</h2>
+        
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid md:grid-cols-3 gap-6"
+        >
+          <motion.div variants={fadeIn}>
+            <Card>
+              <h3 className="text-xl font-semibold mb-2">Fade In</h3>
+              <p className="text-neutral-600">
+                Smooth opacity transition from 0 to 1.
+              </p>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={slideUp}>
+            <Card>
+              <h3 className="text-xl font-semibold mb-2">Slide Up</h3>
+              <p className="text-neutral-600">
+                Slides up from below with fade effect.
+              </p>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={fadeIn}>
+            <Card>
+              <h3 className="text-xl font-semibold mb-2">Stagger Container</h3>
+              <p className="text-neutral-600">
+                Children animate sequentially with delay.
+              </p>
+            </Card>
+          </motion.div>
+        </motion.div>
+      </Section>
+
+      {/* Sections */}
+      <Section background="dark" padding="lg">
+        <h2 className="text-4xl font-bold mb-4">Dark Section</h2>
+        <p className="text-neutral-300 text-lg">
+          This section demonstrates the dark background variant with white text.
+        </p>
+      </Section>
+
+      <Section background="gradient-dark" padding="lg">
+        <h2 className="text-4xl font-bold mb-4">Gradient Dark Section</h2>
+        <p className="text-neutral-300 text-lg">
+          This section uses a gradient from navy-900 to navy-800.
+        </p>
+      </Section>
+    </div>
+  );
+};

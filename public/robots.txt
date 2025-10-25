@@ -1,0 +1,14 @@
+# robots.txt for Lumara Labs
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://lumaralabs.eu/sitemap.xml
+
+# Crawl-delay (optional, in seconds)
+Crawl-delay: 1
+
+# Disallow specific paths (if any)
+# Disallow: /admin/
+# Disallow: /private/
